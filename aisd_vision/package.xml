@@ -3,7 +3,7 @@
 <package format="3">
   <name>aisd_vision</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Camera Image Publisher and Mediapipeline Hand detection </description>
   <maintainer email="aisd@todo.todo">aisd</maintainer>
   <license>no license</license>
   
