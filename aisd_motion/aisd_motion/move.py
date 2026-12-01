@@ -10,7 +10,7 @@ class Move(Node):
         super().__init__('move')
         self.subscription = self.create_subscription(
             Hand,
-            'topic',
+            'cmd_vel',
             self.listener_callback,
             10)
         self.subscription  # prevent unused variable warning
@@ -43,18 +43,16 @@ class Move(Node):
             self.get_logger().info('waiting for subcriber')
 
 
-    def main(args=None):
-        rclpy.init(args=args)
+def main(args=None):
+    rclpy.init(args=args)
+    move = Move()
+    rclpy.spin(move)
 
-        move = Move()
-
-        rclpy.spin(move)
-
-        # Destroy the node explicitly
-        # (optional - otherwise it will be done automatically
-        # when the garbage collector destroys the node object)
-        move.destroy_node()
-        rclpy.shutdown()
+    # Destroy the node explicitly
+    # (optional - otherwise it will be done automatically
+    # when the garbage collector destroys the node object)
+    move.destroy_node()
+    rclpy.shutdown()
 
 
 if __name__ == '__main__':
