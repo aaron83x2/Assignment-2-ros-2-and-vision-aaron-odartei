@@ -10,7 +10,7 @@ class Move(Node):
         super().__init__('move')
         self.subscription = self.create_subscription(
             Hand,
-            'cmd_vel',
+            'cmd_hand',
             self.listener_callback,
             10)
         self.subscription  # prevent unused variable warning
