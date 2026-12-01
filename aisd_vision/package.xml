@@ -7,7 +7,7 @@
   <maintainer email="aisd@todo.todo">aisd</maintainer>
   <license>no license</license>
   
-<!- New Dependencies added ->
+
   <depend>rclpy</depend>
   <depend>image_transport</depend>
   <depend>cv_bridge</depend>
