@@ -14,7 +14,6 @@ class Move(Node):
             self.listener_callback,
             10)
         self.subscription  # prevent unused variable warning
-        self.br = CvBridge()
         self.hand_publisher = self.create_publisher(Hand, 'cmd_hand', 10)
 
     def listener_callback(self, msg):
