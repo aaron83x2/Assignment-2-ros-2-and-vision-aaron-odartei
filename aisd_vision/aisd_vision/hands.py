@@ -9,7 +9,7 @@ mp_hands = mp.solutions.hands
 
 from aisd_msgs.msg import Hand
 
-class Hand(Node):
+class Hands(Node):
 
     def __init__(self):
         super().__init__('hands')
@@ -46,10 +46,8 @@ class Hand(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-
-    hand = Hand()
-
-    rclpy.spin(hand)
+    hands = Hands()
+    rclpy.spin(hands)
 
     # Destroy the node explicitly
     # (optional - otherwise it will be done automatically
