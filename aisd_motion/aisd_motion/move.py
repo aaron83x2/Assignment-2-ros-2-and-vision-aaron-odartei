@@ -14,7 +14,7 @@ class Move(Node):
             self.listener_callback,
             10)
         self.subscription  # prevent unused variable warning
-        sself.vel_publisher = self.create_publisher(Twist, 'cmd_vel', 10)
+        self.vel_publisher = self.create_publisher(Twist, 'cmd_vel', 10)
 
     def listener_callback(self, msg):
         angle = 0.0
