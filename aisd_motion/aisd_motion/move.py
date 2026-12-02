@@ -14,7 +14,7 @@ class Move(Node):
             self.listener_callback,
             10)
         self.subscription  # prevent unused variable warning
-        self.hand_publisher = self.create_publisher(Hand, 'cmd_hand', 10)
+        self.hand_publisher = self.create_publisher(Hand, 'cmd_vel', 10)
 
     def listener_callback(self, msg):
         angle = 0.0
