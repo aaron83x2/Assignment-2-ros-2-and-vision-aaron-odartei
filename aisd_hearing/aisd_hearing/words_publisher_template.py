@@ -49,6 +49,15 @@ def main(args=None):
    ############################
    # Place the standard code for a publisher here
    ############################
+    rclpy.init(args=args)
+    words_publisher = WordsPublisher()
+    rclpy.splin(words_publisher)
+    
+    words_publisher.destroy_node()
+    rclpy.shutdown()
+
+    # Destroy the node
+    rclpy.destory()
 
 if __name__ == "__main__":
     main()
