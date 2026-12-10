@@ -214,7 +214,7 @@ def main(args=None):
    ############################
     rclpy.init(args=args)
     recording_publisher = RecordingPublisher()
-    rclpy.spin()
+    rclpy.spin(recording_publisher)
     
     recording_publisher.destroy_node()
     # Destroy the node
