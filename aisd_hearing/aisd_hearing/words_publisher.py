@@ -51,7 +51,7 @@ def main(args=None):
    ############################
     rclpy.init(args=args)
     words_publisher = WordsPublisher()
-    rclpy.splin(words_publisher)
+    rclpy.spin(words_publisher)
     
     words_publisher.destroy_node()
     rclpy.shutdown()
