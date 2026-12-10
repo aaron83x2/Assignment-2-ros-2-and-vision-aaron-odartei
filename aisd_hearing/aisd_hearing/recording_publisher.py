@@ -106,5 +106,18 @@ def main(args=None):
    ############################
    # Place the standard code for a publisher here
    ############################
+    rclpy.init(args=args)
+    recording_publisher = RecordingPublisher()
+    rclpy.spin()
+    
+    recording_publisher.destroy_node()
+    # Destroy the node
+    rclpy.destory()
+    rclpy.shutdown()
+
+  
+
+
+    
 if __name__ == "__main__":
     main()
