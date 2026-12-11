@@ -39,7 +39,9 @@ class RecordingPublisher(Node):
         audio_path = audio_path + "/recordings"
         os.makedirs(audio_path, exist_ok=True)   # make sure the folder exists
         device = find_device(sys.argv)
-        rate = 16000
+        # rate = 16000
+        rate = 48000
+        
         while 1:
             current_time = str(self.get_clock().now().nanoseconds)
             audio_file = "{}/{}.wav".format(audio_path, current_time)
