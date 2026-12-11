@@ -53,11 +53,9 @@ def main(args=None):
     words_publisher = WordsPublisher()
     rclpy.spin(words_publisher)
     
+    # Destroy the node
     words_publisher.destroy_node()
     rclpy.shutdown()
-
-    # Destroy the node
-    rclpy.destory()
 
 if __name__ == "__main__":
     main()
