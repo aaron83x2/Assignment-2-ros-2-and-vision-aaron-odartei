@@ -218,9 +218,8 @@ def main(args=None):
     recording_publisher = RecordingPublisher()
     rclpy.spin(recording_publisher)
     
-    recording_publisher.destroy_node()
     # Destroy the node
-    rclpy.destory()
+    recording_publisher.destroy_node()
     rclpy.shutdown()
     
 if __name__ == "__main__":
