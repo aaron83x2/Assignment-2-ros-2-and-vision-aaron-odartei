@@ -124,7 +124,7 @@ def record(rate, device):
     """
     p = pyaudio.PyAudio()
     stream = p.open(format=FORMAT, channels=1, rate=rate,
-                    input=True, output=True, frames_per_buffer=CHUNK_SIZE,
+                    input=True, frames_per_buffer=CHUNK_SIZE,
                     input_device_index=device)
 
     num_silent = 0
