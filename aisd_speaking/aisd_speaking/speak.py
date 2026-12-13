@@ -8,11 +8,32 @@ import rclpy
 from rclpy.node import Node
 
 class SpeakService(Node):
+
+
+        def play_on_speakers(seg):
+            # Added for the loaner laptop: pydub's play() uses PyAudio's default output,
+            # which was an HDMI port here, so open the laptop speakers (ALC3235 Analog) instead
+            p = pyaudio.PyAudio()
+            device = None
+            for i in range(p.get_device_count()):
+                info = p.get_device_info_by_index(i)
+                if "ALC3235" in info["name"] and info["maxOutputChannels"] > 0:
+                    device = i
+                    break
+            stream = p.open(format=p.get_format_from_width(seg.sample_width),
+                            channels=seg.channels,
+                            rate=seg.frame_rate,
+                            output=True,
+                            output_device_index=device)
+            stream.write(seg.raw_data)
+            stream.stop_stream()
+            stream.close()
+            p.terminate()
         
         def __init__(self):
                 super().__init__('speak_service')
                 self.srv = self.create_service(Speak, 'speak',self.speak_callback)
-                
+
         
         def speak_callback(self, request, response): # Request, and response as primary arguemnts for function
                 with io.BytesIO() as f:  
