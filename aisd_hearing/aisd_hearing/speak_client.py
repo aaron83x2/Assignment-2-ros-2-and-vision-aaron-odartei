@@ -20,9 +20,11 @@ class SpeakClient(Node):
         self.subscription  # prevent unused variable warning
 
     def listener_callback(self, msg):
+        req = Speak.Request()          # new request each time, so overlapping calls don't share one
         self.get_logger().info('I heard tgk: "%s"' % msg.data)
         response = self.send_request('I heard: "%s"' % msg.data)
         self.get_logger().info('I got tgk: "%s"' % response)
+        future.add_done_callback(self.response_callback)   # don't wait here; handle the reply later
 
     def send_request(self, text):
         self.req.words = text
